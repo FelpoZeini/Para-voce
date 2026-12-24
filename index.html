@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para você</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #0d0710;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Moldura em proporção de celular (9:16) */
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 932px;
+      background: radial-gradient(circle at center, #2a1026 0%, #0d0710 75%);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @media (min-width: 500px) {
+      .phone-screen {
+        height: min(92vh, 820px);
+        aspect-ratio: 9 / 16;
+        border-radius: 28px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+      }
+    }
+
+    /* Tela 1: Botão centralizado */
+    .start-screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      z-index: 2;
+    }
+
+    .start-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cta-button {
+      padding: 16px 38px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff1744, #c51162);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(255, 23, 68, 0.55);
+      animation: buttonPulse 1.8s ease-in-out infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-button:active {
+      transform: scale(0.95);
+    }
+
+    /* Tela 2: Imagem + texto pulsando */
+    .photo-screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #0d0710;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      z-index: 1;
+    }
+
+    .photo-screen.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .photo-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Camada do texto no centro da imagem */
+    .love-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at center,
+        rgba(0, 0, 0, 0.42) 0%,
+        rgba(0, 0, 0, 0) 58%
+      );
+    }
+
+    .love-text {
+      display: inline-block;
+      font-size: clamp(2rem, 10.5vw, 3.1rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ff1744;
+      text-align: center;
+      white-space: nowrap;
+      will-change: transform;
+      animation: heartbeat 1.2s ease-in-out infinite;
+    }
+
+    /* Botão discreto para voltar */
+    .back-button {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(13, 7, 16, 0.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    /* Animações */
+    @keyframes buttonPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255, 23, 68, 0.45);
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 32px rgba(255, 23, 68, 0.8);
+      }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+        text-shadow:
+          0 2px 10px rgba(0, 0, 0, 0.95),
+          0 0 16px rgba(255, 23, 68, 0.75),
+          0 0 30px rgba(255, 23, 68, 0.5);
+      }
+      18% {
+        transform: scale(1.12);
+        text-shadow:
+          0 2px 12px rgba(0, 0, 0, 0.95),
+          0 0 24px rgba(255, 23, 68, 1),
+          0 0 48px rgba(255, 23, 68, 0.85);
+      }
+      34% {
+        transform: scale(1.03);
+        text-shadow:
+          0 2px 10px rgba(0, 0, 0, 0.95),
+          0 0 18px rgba(255, 23, 68, 0.8),
+          0 0 34px rgba(255, 23, 68, 0.55);
+      }
+      50% {
+        transform: scale(1.15);
+        text-shadow:
+          0 2px 12px rgba(0, 0, 0, 0.95),
+          0 0 28px rgba(255, 23, 68, 1),
+          0 0 56px rgba(255, 23, 68, 0.95);
+      }
+      70% {
+        transform: scale(1);
+        text-shadow:
+          0 2px 10px rgba(0, 0, 0, 0.95),
+          0 0 16px rgba(255, 23, 68, 0.75),
+          0 0 30px rgba(255, 23, 68, 0.5);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-screen">
+    <!-- Tela inicial com o botão -->
+    <section class="start-screen" id="startScreen">
+      <button class="cta-button" id="openBtn" type="button">clique aqui</button>
+    </section>
+
+    <!-- Tela da imagem com animação -->
+    <section class="photo-screen" id="photoScreen" aria-hidden="true">
+      <button class="back-button" id="backBtn" type="button">← voltar</button>
+      <div class="photo-wrapper">
+        <!-- Certifique-se de que a imagem está na mesma pasta com este nome -->
+        <img src="653252.png" alt="Nossa foto" />
+        <div class="love-overlay">
+          <span class="love-text">EU TE AMO</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const startScreen = document.getElementById("startScreen");
+    const photoScreen = document.getElementById("photoScreen");
+    const openBtn = document.getElementById("openBtn");
+    const backBtn = document.getElementById("backBtn");
+
+    openBtn.addEventListener("click", () => {
+      startScreen.classList.add("hidden");
+      photoScreen.classList.add("active");
+      photoScreen.setAttribute("aria-hidden", "false");
+    });
+
+    backBtn.addEventListener("click", () => {
+      photoScreen.classList.remove("active");
+      photoScreen.setAttribute("aria-hidden", "true");
+      startScreen.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
